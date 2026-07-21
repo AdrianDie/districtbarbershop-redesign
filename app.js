@@ -38,6 +38,19 @@ function renderReviews() {
   `).join("");
 }
 
+function setupHeroVideo() {
+  const btn = document.getElementById("heroVideoBtn");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const wrapper = btn.parentElement;
+    wrapper.innerHTML = `
+      <video controls autoplay playsinline preload="none" poster="assets/video-poster.png">
+        <source src="assets/hero-video.mp4" type="video/mp4">
+      </video>
+    `;
+  });
+}
+
 function setupMobileMenu() {
   const toggle = document.getElementById("menuToggle");
   const close = document.getElementById("menuClose");
@@ -103,6 +116,7 @@ function setupHeaderScroll() {
 
 document.addEventListener("DOMContentLoaded", () => {
   renderReviews();
+  setupHeroVideo();
   setupMobileMenu();
   setupReveal();
   setupHeaderScroll();
